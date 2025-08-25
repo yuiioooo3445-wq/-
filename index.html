@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>يوسف نووي</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.3/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/css/lightgallery-bundle.min.css">
+  <style>
+    body { scroll-behavior: smooth; }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-in-out; }
+    .fade-in.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+<nav class="fixed w-full bg-gray-800 bg-opacity-80 backdrop-blur-md z-50 p-4 flex justify-between items-center">
+  <div class="text-2xl font-bold">يوسف نووي</div>
+  <div class="space-x-4">
+    <a href="#gallery" class="hover:text-yellow-400">صور</a>
+    <a href="#videos" class="hover:text-yellow-400">فيديو</a>
+    <a href="#about" class="hover:text-yellow-400">عنّي</a>
+    <a href="#contact" class="hover:text-yellow-400">تواصل</a>
+  </div>
+</nav>
+
+<section class="h-screen flex flex-col justify-center items-center text-center px-4 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900">
+  <h1 class="text-5xl md:text-7xl font-bold mb-4 fade-in">مرحبا، أنا يوسف نووي</h1>
+  <p class="text-xl md:text-2xl mb-8 fade-in">هنا تجد كل صوري وفيديوهاتي</p>
+  <a href="#gallery" class="px-6 py-3 bg-yellow-400 text-gray-900 font-bold rounded-lg hover:bg-yellow-500 transition">استعرض الميديا</a>
+</section>
+
+<section id="gallery" class="py-16 px-4 md:px-16">
+  <h2 class="text-4xl font-bold mb-8 text-center fade-in">صور</h2>
+  <div id="lightgallery" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <a href="media/photos/photo1.jpg"><img src="media/photos/photo1.jpg" class="w-full h-48 object-cover rounded-lg hover:scale-105 transition"></a>
+    <a href="media/photos/photo2.jpg"><img src="media/photos/photo2.jpg" class="w-full h-48 object-cover rounded-lg hover:scale-105 transition"></a>
+    <a href="media/photos/photo3.jpg"><img src="media/photos/photo3.jpg" class="w-full h-48 object-cover rounded-lg hover:scale-105 transition"></a>
+    <a href="media/photos/photo4.jpg"><img src="media/photos/photo4.jpg" class="w-full h-48 object-cover rounded-lg hover:scale-105 transition"></a>
+  </div>
+</section>
+
+<section id="videos" class="py-16 px-4 md:px-16 bg-gray-800">
+  <h2 class="text-4xl font-bold mb-8 text-center fade-in">فيديوهات</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="fade-in">
+      <video controls class="w-full rounded-lg">
+        <source src="media/videos/video1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="fade-in">
+      <video controls class="w-full rounded-lg">
+        <source src="media/videos/video2.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-16 px-4 md:px-16">
+  <h2 class="text-4xl font-bold mb-4 text-center fade-in">عنّي</h2>
+  <p class="max-w-3xl mx-auto text-center text-lg fade-in">
+    أنا يوسف نووي، هاوي التصوير وصانع محتوى، أحب مشاركة صوري وفيديوهاتي مع العالم. هذا الموقع مخصص لعرض كل أعمالي ومشاركتي لأجمل لحظاتي.
+  </p>
+</section>
+
+<section id="contact" class="py-16 px-4 md:px-16 bg-gray-800">
+  <h2 class="text-4xl font-bold mb-8 text-center fade-in">تواصل معي</h2>
+  <form class="max-w-xl mx-auto flex flex-col gap-4 fade-in">
+    <input type="text" placeholder="اسمك" class="p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none">
+    <input type="email" placeholder="البريد الإلكتروني" class="p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none">
+    <textarea placeholder="رسالتك" rows="4" class="p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none"></textarea>
+    <button class="p-3 bg-yellow-400 text-gray-900 font-bold rounded hover:bg-yellow-500 transition">إرسال</button>
+  </form>
+</section>
+
+<footer class="py-6 text-center bg-gray-900 text-gray-400">
+  &copy; 2025 يوسف نووي | جميع الحقوق محفوظة
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.1/lightgallery.min.js"></script>
+<script>
+  lightGallery(document.getElementById('lightgallery'));
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) el.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>
